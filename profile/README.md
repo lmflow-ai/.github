@@ -25,6 +25,8 @@
 | **[`lmflow-ai/lmflow`](https://github.com/lmflow-ai/lmflow)** | Core Rust dataflow engine (frozen **Core ABI v6** / **Plugin ABI v3**), C/C++17 headers, `lmflow` CLI (`--trace`, `--diag-dot`, `kernels --contracts`), Python bindings (`pylmflow`), Prometheus metrics exporter, OpenCV / Vulkan / OpenCL adapters, optional FFmpeg media plugins, and in-repo plugins (`lmflow-jsonl`, `lmflow-image`, `lmflow-rtsp`). |
 | **[`lmflow-ai/lmflow-plugin-template`](https://github.com/lmflow-ai/lmflow-plugin-template)** | *(Template)* Standalone starter repository for authoring, testing (`KernelRunner`), and packaging out-of-tree C++17 kernel plugins against a prebuilt LMFlow SDK archive. |
 | **[`lmflow-ai/lmflow-onnx`](https://github.com/lmflow-ai/lmflow-onnx)** | Flagship out-of-tree ONNX Runtime vision inference plugin (`OnnxDetect`, `OnnxDrawBoxes`, `OnnxJsonSink`) and reproducible Python-vs-native CLI benchmark using conditional routing (`type: route`). |
+| **[`lmflow-ai/lmflow-whisper`](https://github.com/lmflow-ai/lmflow-whisper)** | Out-of-tree streaming audio AI plugin (`AudioVadGate` via Silero VAD / energy VAD, `WhisperTranscribe` via `whisper.cpp`, `WavAudioSource`, `TranscriptSink`) with `type: route` speech branching, `on_error: skip`, and `--trace` RTF/RSS benchmarks. |
+| **[`lmflow-ai/lmflow-ncnn`](https://github.com/lmflow-ai/lmflow-ncnn)** | Lightweight edge & mobile inference plugin (`NcnnInfer` wrapping Tencent NCNN) shipping both a dynamic desktop Plugin ABI v3 module and an Android `arm64-v8a` static archive with `Graph::reset()` weight reuse and Python-vs-CLI parity. |
 
 ### Why LMFlow?
 
