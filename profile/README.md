@@ -22,18 +22,19 @@
 
 | Repository | Description |
 | --- | --- |
-| **[`lmflow-ai/lmflow`](https://github.com/lmflow-ai/lmflow)** | Core Rust dataflow engine (frozen **Core ABI v6** / **Plugin ABI v3**), C/C++17 headers, `lmflow` CLI (`--trace`, `--diag-dot`, `kernels --contracts`), Python bindings (`pylmflow`), Prometheus metrics exporter, OpenCV / Vulkan / OpenCL adapters, optional FFmpeg media plugins, and in-repo plugins (`lmflow-jsonl`, `lmflow-image`, `lmflow-rtsp`). |
+| **[`lmflow-ai/lmflow`](https://github.com/lmflow-ai/lmflow)** | Core Rust dataflow engine (frozen **Core ABI v6** / **Plugin ABI v3**, `sticky_inputs`, deadline-bounded `batch`, cooperative token streaming), C/C++17 headers, `lmflow` CLI (`plugin`, `--ui`, `--trace`, `--diag-dot`, `kernels --contracts`), Python bindings (`pylmflow`), Prometheus metrics exporter, OpenCV / Vulkan / OpenCL adapters, optional FFmpeg media plugins, and in-repo plugins (`lmflow-jsonl`, `lmflow-image`, `lmflow-rtsp`). |
+| **[`lmflow-ai/lmflow-llama`](https://github.com/lmflow-ai/lmflow-llama)** | Out-of-tree `llama.cpp` LLM & `mtmd` VLM plugin (`LlamaGenerate`, `PromptTemplate`, `PromptSource`, `TextStreamSink`) with cooperative low-TTFT token streaming, `Graph::reset()` weight reuse, Android `arm64-v8a` static build, and the single-YAML **See + Hear + Think** multimodal demo. |
+| **[`lmflow-ai/lmflow-onnx`](https://github.com/lmflow-ai/lmflow-onnx)** | Out-of-tree ONNX Runtime vision inference plugin (`OnnxDetect`, `OnnxDrawBoxes`, `OnnxJsonSink`) with prebuilt Releases and reproducible Python-vs-native CLI benchmark using conditional routing (`type: route`). |
+| **[`lmflow-ai/lmflow-whisper`](https://github.com/lmflow-ai/lmflow-whisper)** | Out-of-tree streaming audio AI plugin (`AudioVadGate` via Silero VAD / energy VAD, `WhisperTranscribe` via `whisper.cpp`, `WavAudioSource`, `TranscriptSink`) with prebuilt Releases, `type: route` speech branching, `on_error: skip`, and `--trace` RTF/RSS benchmarks. |
+| **[`lmflow-ai/lmflow-ncnn`](https://github.com/lmflow-ai/lmflow-ncnn)** | Lightweight edge & mobile inference plugin (`NcnnInfer` wrapping Tencent NCNN) with prebuilt desktop + Android `arm64-v8a` static Releases, `Graph::reset()` weight reuse, Python-vs-CLI parity, and a 30 FPS YOLOv8n CameraX Android APK. |
 | **[`lmflow-ai/lmflow-plugin-template`](https://github.com/lmflow-ai/lmflow-plugin-template)** | *(Template)* Standalone starter repository for authoring, testing (`KernelRunner`), and packaging out-of-tree C++17 kernel plugins against a prebuilt LMFlow SDK archive. |
-| **[`lmflow-ai/lmflow-onnx`](https://github.com/lmflow-ai/lmflow-onnx)** | Flagship out-of-tree ONNX Runtime vision inference plugin (`OnnxDetect`, `OnnxDrawBoxes`, `OnnxJsonSink`) and reproducible Python-vs-native CLI benchmark using conditional routing (`type: route`). |
-| **[`lmflow-ai/lmflow-whisper`](https://github.com/lmflow-ai/lmflow-whisper)** | Out-of-tree streaming audio AI plugin (`AudioVadGate` via Silero VAD / energy VAD, `WhisperTranscribe` via `whisper.cpp`, `WavAudioSource`, `TranscriptSink`) with `type: route` speech branching, `on_error: skip`, and `--trace` RTF/RSS benchmarks. |
-| **[`lmflow-ai/lmflow-ncnn`](https://github.com/lmflow-ai/lmflow-ncnn)** | Lightweight edge & mobile inference plugin (`NcnnInfer` wrapping Tencent NCNN) shipping both a dynamic desktop Plugin ABI v3 module and an Android `arm64-v8a` static archive with `Graph::reset()` weight reuse and Python-vs-CLI parity. |
 
 ### Why LMFlow?
 
 - **Prototype in Python, deploy natively on the exact same YAML** — load C++ plugins in Python via `lmflow.load_plugin()`, validate graph logic, then run the identical graph definition in the native `lmflow` CLI or embedded Rust/C++ host with zero Python runtime overhead.
-- **Deterministic scheduling & bounded memory** — timestamp-ordered streams, configurable input policies (`fifo`, `fixed_size`, `latest`, `synchronized`), backpressure watermarks, feedback edges, and subgraphs.
-- **Stable binary boundary** — frozen **Core ABI v6** (`flow.h`) and **Plugin ABI v3** (`plugin.h`) let out-of-tree plugins build cleanly against prebuilt SDK tarballs without rebuilding the engine.
-- **Built-in observability** — one-flag Chrome Trace (`--trace`), Graphviz bottleneck graphs (`--diag-dot`), static contract discovery (`lmflow kernels --json --contracts`), and Prometheus metrics export.
+- **Multimodal scheduling & bounded memory** — timestamp-ordered streams, `sync` / `immediate` / `fixed_size` / `sync_set` / deadline-bounded `batch` policies, multi-rate `sticky_inputs`, cooperative 1-to-N streaming continuation, backpressure watermarks, feedback edges, and subgraphs.
+- **Zero-friction prebuilt plugins** — frozen **Core ABI v6** (`flow.h`) and **Plugin ABI v3** (`plugin.h`) plus `lmflow plugin install` (SHA-256 + ABI verified) and a static catalog at `https://lmflow-ai.github.io/lmflow/plugins.json`.
+- **Built-in observability** — live zero-CDN web inspector (`lmflow run --ui`), Chrome Trace (`--trace`), Graphviz bottleneck graphs (`--diag-dot`), static contract discovery (`lmflow kernels --json --contracts`), and Prometheus `/metrics` export.
 
 ### Quick Install
 
@@ -43,6 +44,10 @@ pip install pylmflow
 
 # Rust core crate
 cargo add lmflow
+
+# Official prebuilt CLI plugins (SHA-256 + Plugin ABI v3 verified)
+lmflow plugin search
+lmflow plugin install lmflow-onnx
 ```
 
 Prebuilt native SDK archives (C/C++ headers, `lmflow` CLI, CMake package config, mobile & desktop builds) are published on [GitHub Releases](https://github.com/lmflow-ai/lmflow/releases).
