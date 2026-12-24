@@ -1,0 +1,37 @@
+name: Bug Report
+description: Report a bug, crash, build failure, or unexpected runtime behavior
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and what you expected to happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: YAML graph, CLI command, code snippet, or CMake invocation to reproduce the issue.
+      placeholder: |
+        lmflow run pipeline.yaml -- ...
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: LMFlow / plugin version, OS & CPU/GPU architecture, compiler/Python/Rust versions.
+      placeholder: |
+        - LMFlow / plugin version:
+        - OS & arch (e.g. Ubuntu 24.04 x86_64, macOS arm64, Windows x64, Android arm64):
+        - Compiler / runtime:
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / trace / error output
+      description: Paste full error output or attach --diag-dot / --trace summaries.
+      render: shell

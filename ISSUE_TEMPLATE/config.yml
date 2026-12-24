@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: LMFlow Documentation Portal
+    url: https://lmflow-ai.github.io/lmflow/
+    about: Browse architecture docs, C++/Rust/Python guides, and installation instructions.
+  - name: Security Advisories
+    url: https://github.com/lmflow-ai/lmflow/security/advisories/new
+    about: Report security vulnerabilities privately instead of opening a public issue.
