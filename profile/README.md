@@ -29,6 +29,8 @@
 | **[`lmflow-ai/lmflow-whisper`](https://github.com/lmflow-ai/lmflow-whisper)** | Out-of-tree streaming audio AI plugin (`AudioVadGate` via Silero VAD / energy VAD, `WhisperTranscribe` via `whisper.cpp`, `WavAudioSource`, `TranscriptSink`) with `type: route` speech branching, `on_error: skip`, and `--trace` RTF/RSS benchmarks. | Linux `x86_64`/`aarch64`, macOS `arm64`, Windows `x86_64` |
 | **[`lmflow-ai/lmflow-ncnn`](https://github.com/lmflow-ai/lmflow-ncnn)** | Lightweight edge & mobile inference plugin (`NcnnInfer` wrapping Tencent NCNN with CPU + Vulkan `LMFlowGpuBuffer` zero-copy), `Graph::reset()` weight reuse, Python-vs-CLI parity, and a 30 FPS YOLOv8n CameraX Android APK. | Linux `x86_64`/`aarch64`, macOS `arm64`, Windows `x86_64`, Android `arm64` static |
 | **[`lmflow-ai/lmflow-plugin-template`](https://github.com/lmflow-ai/lmflow-plugin-template)** | *(Template)* Standalone 5-minute starter repository for authoring, testing (`KernelRunner`), and packaging out-of-tree C++17 kernel plugins against a prebuilt LMFlow SDK archive. | Template (Linux / macOS / Windows) |
+| **[`lmflow-ai/homebrew-tap`](https://github.com/lmflow-ai/homebrew-tap)** | Official Homebrew tap (`brew install lmflow-ai/tap/lmflow` & `lmflow-ffmpeg`) distributing the native CLI, C/C++ SDK, and FFmpeg media plugins. | macOS `arm64`, Linux `x86_64`/`aarch64` |
+| **[`lmflow-ai/lmflow-apple`](https://github.com/lmflow-ai/lmflow-apple)** | Official Swift Package Manager distribution (`CLmFlow.xcframework` + idiomatic `import LmFlow` Swift bindings) for Apple platforms. | iOS `arm64`, iOS Simulator `arm64`, macOS `arm64` |
 
 ### Why LMFlow?
 
@@ -41,7 +43,8 @@
 ### Quick Install
 
 ```bash
-# Native CLI + C/C++ SDK (one-line SHA-256 verified installer)
+# Native CLI + C/C++ SDK (Homebrew or one-line SHA-256 verified installer)
+brew install lmflow-ai/tap/lmflow
 curl -fsSL https://lmflow-ai.github.io/lmflow/install.sh | sh
 
 # Python bindings (prebuilt wheels with NumPy & DLPack interop)
