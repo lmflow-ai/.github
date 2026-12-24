@@ -1,0 +1,23 @@
+name: Feature Request
+description: Propose a new kernel, platform capability, API improvement, or documentation enhancement
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Use case / problem statement
+      description: What pipeline or deployment scenario are you trying to build?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed design or API
+      description: Describe the desired YAML option, C/C++/Python/Rust API, or plugin behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Any workarounds or trade-offs you evaluated.
